@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEL-30 – Jednostka Morska</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f7f9;
+        color: #333;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+        background-color: #0077b6;
+        color: white;
+        flex: 0 0 auto;
+        padding: 20px 0;
+    }
+    header h1{
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 3em;
+        letter-spacing: 30em;
+    }
+    .header-content {
+        display: flex;
+        flex-wrap: wrap;           /* pozwala zawartości zawijać się przy bardzo małych ekranach */
+        justify-content: center;   /* wyśrodkowanie poziome wszystkich elementów */
+        align-items: center;       /* wyśrodkowanie w pionie */
+        gap: 30px;                 /* odstępy między logo, logami UE i menu */
+        padding: 0 20px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .logo-ue img {
+        max-width: 100%;
+        height: auto;
+        max-height: 70px;
+        content: url("ue-logos.png");
+    }
+    .logo, .logo-ue, nav {
+        display: flex;
+        align-items: center;       /* wyrównanie elementów wewnątrz każdego bloku */
+    }
+    nav {
+        gap: 20px;                 /* odstęp między linkami */
+    }
+
+
+
+/* Naprawa wyświetlania na telefonach */
+@media (max-width: 600px) {
+    .header-content {
+        flex-wrap: wrap;       /* w razie potrzeby zawija elementy, ale nadal wyśrodkowane */
+        justify-content: center;
+        align-items: center;
+    }
+
+    .logo-ue {
+        width: auto;
+        margin: 10px 0;
+        display: flex;
+        justify-content: center;       /* wyśrodkowanie UE */
+        align-items: center;
+    }
+
+   .logo-ue img {
+        max-width: 90vw;       /* dopasowanie log UE do szerokości ekranu telefonu */
+        height: auto;
+        display: block;
+    }
+    nav {
+        flex-wrap: wrap;       /* pozwala linkom w razie potrzeby przejść do następnej linii */
+        justify-content: center;
+    }
+
+}
+
+    .logo {display: flex; align-items: center; gap: 10px;}
+    .logo img {width: 60px; height: 60px;}
+    .logo h1 {font-size: 2em; letter-spacing: 2px;}
+    nav {display: flex; gap: 20px; flex-wrap: wrap;}
+    nav a {color: white; font-weight: bold; transition: 0.3s;}
+    nav a:hover {color: #ffd700;}
+
+    /* Hero */
+    .hero::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.5); /* czarny filtr o 50% przezroczystości */
+        z-index: 1;
+    }   
+    .hero {
+        background: url('hel30.jpg') no-repeat center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+        flex: 0 0 auto;
+        min-height: 30vh; /* zmniejszona wysokość z 50vh na 30vh */
+        padding: 20px 20px;
+        position: relative;
+    }
+    .hero h2 {
+        position: relative;
+        z-index: 2;
+        font-size: 2em; /* większy i bardziej wyraźny */
+        margin: 0;
+    }
+
+    /* Main content wrapper */
+    .container {
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    /* Tabs */
+    .tab-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    .tab-buttons button {
+        padding: 10px 20px;
+        border: none;
+        background: #0077b6;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+    .tab-buttons button:hover,
+    .tab-buttons button.active {
+        background: #0096c7;
+    }
+    .tab-content {
+        display: none;
+        width: 100%;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.6s ease;
+        padding: 30px 20px; /* więcej miejsca wewnątrz */
+        font-size: 1.1em; /* większy tekst */
+        line-height: 1.8; /* lepsza czytelność */
+        color: #222; /* bardziej kontrastowy tekst */
+    }
+    .tab-content h2 {
+        font-size: 2em; /* większy nagłówek */
+        color: #0077b6;
+        margin-bottom: 15px;
+    }
+    .tab-content.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Cards */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        width: 100%;
+    }
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        transition: 0.3s, transform 0.6s ease, opacity 0.6s ease;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    .card.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .card h3 {margin-bottom: 10px; color: #0077b6;}
+    .card p {font-size: 0.9em; color: #555;}
+
+    /* Footer */
+    footer {
+        flex: 0 0 auto;
+        background: #023e8a;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+    }
+    footer a {color: #ffd700;}
+
+    /* Responsywność */
+    @media(max-width:768px){
+        .hero h2 {font-size: 1.8em;}
+        .tab-buttons button {flex: 1; margin-bottom: 10px;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" style="text-decoration:none; color:inherit;">
+        <div class="header-content">
+            <!-- Lewa kolumna: logo HEL-30 -->
+            <div class="logo">
+                <img src="anchor.png" alt="Logo HEL-30">
+                <h1>HEL-30</h1>
+            </div>
+        </a>
+
+            <!-- Środkowa kolumna: loga UE -->
+            <div class="logo-ue">
+                <img src="ue-logos.png" alt="Loga Unii Europejskiej" style="height:80px;">
+            </div>
+
+            <!-- Prawa kolumna: menu -->
+            <nav>
+                <a href="#" onclick="openTab('onas')">O nas</a>
+                <a href="#" onclick="openTab('aktualnosci')">Aktualności</a>
+                <a href="#" onclick="openTab('kontakt')">Kontakt</a>
+            </nav>
+        </div>
+</header>
+
+<section class="hero">
+    <h2>Kuter rybacki HEL-30 – na morzu od lat</h2>
+</section>
+
+<div class="container">
+    <div class="tab-buttons">
+        <button class="active" onclick="openTab('onas')">O nas</button>
+        <button onclick="openTab('aktualnosci')">Aktualności</button>
+        <button onclick="openTab('kontakt')">Kontakt</button>
+    </div>
+
+    <div id="onas" class="tab-content active">
+        <h2>O nas</h2>
+        <p>Jesteśmy doświadczoną i zgraną załogą kutra HEL-30, działającą na Morzu Bałtyckim od wielu lat. Naszym głównym celem jest dostarczanie świeżych i najwyższej jakości ryb, dbając przy tym o każdy etap połowu, transportu i przygotowania produktu do sprzedaży.</p>
+        <p>Nasza załoga składa się z wykwalifikowanych rybaków, którzy łączą tradycyjne metody połowu z nowoczesnym sprzętem morskim, zapewniając bezpieczeństwo i efektywność pracy na morzu. Każdy rejs to dla nas nie tylko praca, ale i pasja do morza, które traktujemy z szacunkiem i odpowiedzialnością.</p>
+        <p>Dzięki naszym staraniom, ryby trafiają do klientów w doskonałym stanie – świeże, dobrze przygotowane i gotowe do spożycia. Z dumą wspieramy lokalną społeczność rybacką, przestrzegamy najwyższych standardów jakości i ekologii, a nasze działania są zgodne z obowiązującymi przepisami i normami ochrony środowiska.</p>
+        <p>Na pokładzie HEL-30 panuje profesjonalna, ale przyjazna atmosfera. Każdy członek załogi wie, że bezpieczeństwo i współpraca są kluczem do udanego rejsu, a nasi klienci mogą zawsze liczyć na rzetelność i pełne zaangażowanie z naszej strony.</p>
+    </div>
+
+    <div id="aktualnosci" class="tab-content">
+        <h2>Aktualności</h2>
+        <div class="cards">
+            <a href="article1.html" style="text-decoration:none; color:inherit;">
+                <div class="card"><h3>Ogłoszenie o przetargu</h3><p>Zarząd [nazwa inwestora] ogłasza przetarg na budowę domu jednorodzinnego przy ul. [adres], w miejscowości [miasto].</p></div>
+            </a>
+            <a href="article2.html" style="text-decoration:none; color:inherit;">
+                <div class="card"><h3>XXX</h3><p>XXX</p></div>
+            </a>
+        </div>
+    </div>
+
+    <div id="kontakt" class="tab-content">
+        <h2>Kontakt</h2>
+        <p>Email: <a href="mailto:hel30@example.com">MAIL</a></p>
+        <p>Telefon: NUMER</p>
+        <p>Adres: ADRES</p>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 HEL-30 – Wszystkie prawa zastrzeżone.
+</footer>
+
+<script>
+function openTab(tabId){
+    const contents = document.querySelectorAll('.tab-content');
+    const buttons = document.querySelectorAll('.tab-buttons button');
+
+    contents.forEach(c=>c.classList.remove('active'));
+    buttons.forEach(b=>b.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    buttons.forEach(b=>{if(b.textContent.toLowerCase().includes(tabId)) b.classList.add('active');});
+
+    if(tabId==='aktualnosci'){
+        const cards = document.querySelectorAll('.cards .card');
+        cards.forEach((card,i)=>setTimeout(()=>card.classList.add('visible'), i*200));
+    }
+}
+
+// automatyczne pokazywanie kafelków aktualności po załadowaniu
+document.addEventListener("DOMContentLoaded",()=>{
+    const cards = document.querySelectorAll('.cards .card');
+    cards.forEach((card,i)=>setTimeout(()=>card.classList.add('visible'), i*200));
+});
+</script>
+
+</body>
+</html>
